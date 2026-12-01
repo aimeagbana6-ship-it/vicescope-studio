@@ -1,0 +1,93 @@
+{
+  "title": "GTA 6 sur PC : Rockstar prépare-t-il une surprise pour 2027 ?",
+  "target_seconds": 480,
+  "aspect_ratio": "16:9",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "audio": {
+    "language": "fr",
+    "voice": "Sébastien",
+    "part_seconds": [
+      204.382,
+      206.147
+    ],
+    "status": "generated_not_imported"
+  },
+  "sources": [
+    {
+      "url": "https://www.youtube.com/watch?v=VgYixSFhcxg",
+      "subject": "Gaming studio RGB",
+      "license_status": "Uploader description explicitly permits commercial reuse; confirm rights before studio import"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=TZ98dIuNLb4",
+      "subject": "Console controllers",
+      "license_status": "Uploader says no copyright; commercial permission not verified"
+    },
+    {
+      "url": "https://www.pexels.com/video/vibrant-gaming-setup-with-custom-pc-and-led-lights-33074497/",
+      "subject": "Gaming PC",
+      "license_status": "Pexels free license, check third-party rights"
+    },
+    {
+      "url": "https://www.pexels.com/video/game-online-console-playstation-4247319/",
+      "subject": "Controller close-up",
+      "license_status": "Pexels free license, check third-party rights"
+    },
+    {
+      "url": "https://pixabay.com/videos/gaming-console-playstation-to-play-64597/",
+      "subject": "Console",
+      "license_status": "Pixabay Content License, check third-party rights"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=d86ws7mQYIg",
+      "subject": "Computer hardware reference only",
+      "license_status": "Reference only; not cleared for reuse"
+    }
+  ],
+  "sequence": [
+    {
+      "start": 0,
+      "end": 25,
+      "visual": "RGB gaming desk, title, quick cuts"
+    },
+    {
+      "start": 25,
+      "end": 75,
+      "visual": "Console and controller, fact card"
+    },
+    {
+      "start": 75,
+      "end": 135,
+      "visual": "Release comparison original timeline"
+    },
+    {
+      "start": 135,
+      "end": 210,
+      "visual": "Rumor versus confirmed, PC desk"
+    },
+    {
+      "start": 210,
+      "end": 290,
+      "visual": "Original CPU/GPU/RAM/SSD graphics and hardware footage if cleared"
+    },
+    {
+      "start": 290,
+      "end": 375,
+      "visual": "PC upgrade checks, gaming setup"
+    },
+    {
+      "start": 375,
+      "end": 450,
+      "visual": "Original safety graphics and gaming footage"
+    },
+    {
+      "start": 450,
+      "end": 480,
+      "visual": "Summary and end card"
+    }
+  ],
+  "status": "editorial plan only; no footage downloaded; timings provisional; source rights must be checked; no credentials or private links"
+}
