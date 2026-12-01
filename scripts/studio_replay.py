@@ -2,6 +2,8 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 import json
+import hashlib
+import shutil
 import math
 import os
 import subprocess
@@ -69,6 +71,36 @@ def download(url, directory, progress):
     return source
 
 
+def artifact_directory():
+    value = os.getenv("STUDIO_ARTIFACT_DIR")
+    if not value:
+        return None
+    if os.getenv("GITHUB_REPOSITORY") != "aimeagbana6-ship-it/vicescope-video-factory":
+        raise RuntimeError("Private artifact destination required")
+    root = Path(value)
+    root.mkdir(parents=True, exist_ok=True)
+    return root
+
+
+def archive_media(source, rendered, source_id):
+    root = artifact_directory()
+    if root is None:
+        return
+    files = []
+    for original, name in [(source, "source.mp4")] + rendered:
+        dest = root / name
+        try:
+            os.link(original, dest)
+        except OSError:
+            shutil.copyfile(original, dest)
+        with dest.open("rb") as stream:
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        files.append({"name": name, "bytes": dest.stat().st_size, "sha256": digest})
+    (root / "manifest.json").write_text(json.dumps({
+        "youtube_id": source_id, "retention_days": 1, "files": files
+    }, indent=2), encoding="utf-8")
+
+
 def run(api, directory):
     j = api.get('').raise_for_status().json()
     def event(kind, **data):
@@ -96,12 +128,15 @@ def run(api, directory):
             return
         event('progress',progress=.45,message='Vidéo complète, recherche des passages')
         clips = j['redo'] or select(source,a,b,j['maximum'])
+        rendered = []
         for i,c in enumerate(clips):
-            out = directory/'render.mp4'
+            out = directory/f'render-{i:03d}.mp4'
             event('progress',progress=.5+.48*i/len(clips),message=f'Montage {i+1}/{len(clips)}')
             result = export_clip(source,out,c,[],opts,j['lang'])
             upload(str(c.get('ordinal',i)),out)
             c['duration'] = result['duration']
+            rendered.append((out, out.name))
+        archive_media(source, rendered, j['key'])
         event('done',clips=clips,finish=b)
     except Exception as exc:
         event('failed',message=str(exc)[:350] if isinstance(exc,(RuntimeError,ValueError)) else 'Échec du traitement sur GitHub Actions')
