@@ -129,13 +129,15 @@ def run(api, directory):
         event('progress',progress=.45,message='Vidéo complète, recherche des passages')
         clips = j['redo'] or select(source,a,b,j['maximum'])
         rendered = []
+        preserve = artifact_directory() is not None
         for i,c in enumerate(clips):
-            out = directory/f'render-{i:03d}.mp4'
+            out = directory/(f'render-{i:03d}.mp4' if preserve else 'render.mp4')
             event('progress',progress=.5+.48*i/len(clips),message=f'Montage {i+1}/{len(clips)}')
             result = export_clip(source,out,c,[],opts,j['lang'])
             upload(str(c.get('ordinal',i)),out)
             c['duration'] = result['duration']
-            rendered.append((out, out.name))
+            if preserve:
+                rendered.append((out, out.name))
         archive_media(source, rendered, j['key'])
         event('done',clips=clips,finish=b)
     except Exception as exc:
