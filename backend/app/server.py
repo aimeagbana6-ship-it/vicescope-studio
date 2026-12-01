@@ -206,7 +206,11 @@ def dispatch_replay(jid, redo=None):
         (task,json.dumps(redo or []),'En attente de GitHub Actions',time.time(),jid))
     def dispatch():
         try:
-            response=httpx.post('https://api.github.com/repos/aimeagbana6-ship-it/vicescope-studio/actions/workflows/studio-replay.yml/dispatches',
+            private_artifacts = os.getenv('STUDIO_PRIVATE_ARTIFACTS','').lower() in ('1','true','yes')
+            target = ('aimeagbana6-ship-it/vicescope-video-factory/actions/workflows/studio-private-artifacts.yml'
+                      if private_artifacts else
+                      'aimeagbana6-ship-it/vicescope-studio/actions/workflows/studio-replay.yml')
+            response=httpx.post('https://api.github.com/repos/'+target+'/dispatches',
                 headers={'Authorization':'Bearer '+os.environ['STUDIO_ACTIONS_TOKEN']},
                 json={'ref':'main','inputs':{'task':task}},timeout=30)
             response.raise_for_status()
