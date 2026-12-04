@@ -585,3 +585,6 @@ def download_series(job_id:str,request:Request):
     except BaseException:
         path.unlink(missing_ok=True)
         raise
+
+from .full_downloads import install as install_full_downloads
+install_full_downloads(app, BASE, check_request)
