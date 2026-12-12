@@ -1,0 +1,15 @@
+[
+  {
+    "texte": "Pourquoi les lumières s’éteignent avant l’atterrissage ?",
+    "ton": "curieux",
+    "pause_ms": 350
+  },
+  {
+    "texte": "Ce n’est pas pour économiser du courant.",
+    "ton": "neutre"
+  },
+  {
+    "texte": "Dans la pénombre, vos yeux s’habituent à l’obscurité. Si vous devez évacuer, vous repérez les sorties plus vite.",
+    "ton": "calme"
+  }
+]
